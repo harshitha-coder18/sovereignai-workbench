@@ -1,4 +1,4 @@
-﻿import re
+import re
 from typing import Any
 
 from langgraph.graph import StateGraph, END
@@ -72,11 +72,40 @@ def classify_request(state: AgentState):
         "compare my documents",
     )
 
+    coding_keywords = (
+        "write code", "generate code", "coding",
+        "programming", "write a program", "build a program",
+        "debug", "fix this code", "refactor",
+        "implement", "python code", "javascript code",
+        "sql query", "html code", "css code",
+        "write a function", "create a function",
+        "write a class", "algorithm",
+    )
+
+    reasoning_keywords = (
+        "reasoning", "think through", "step by step",
+        "logical reasoning", "deduce", "prove that",
+        "solve this problem", "complex problem",
+        "explain why", "reason carefully",
+    )
+
+    analysis_keywords = (
+        "analyze", "analysis", "evaluate",
+        "pros and cons", "trade-offs",
+        "assess", "detailed comparison",
+        "break down this topic", "strategic analysis",
+    )
+
+    creative_keywords = (
+        "write a story", "creative story", "creative writing",
+        "write a poem", "brainstorm",
+        "fictional story", "marketing copy",
+        "write a blog",
+    )
+
     expression = extract_calculation_expression(question)
 
-    # A calculation needs actual numeric operands and an operator.
     has_numbers = bool(re.search(r"\d", expression))
-
     has_operation = bool(
         re.search(
             r"[+*/%()]|(?<!\*)-(?!\*)|\*\*|"
@@ -89,9 +118,25 @@ def classify_request(state: AgentState):
         task = "document_qa"
         action = "document_qa"
 
+    elif any(word in lowered for word in coding_keywords):
+        task = "coding"
+        action = "chat"
+
     elif has_numbers and has_operation:
         task = "calculation"
         action = "calculator"
+
+    elif any(word in lowered for word in reasoning_keywords):
+        task = "reasoning"
+        action = "chat"
+
+    elif any(word in lowered for word in analysis_keywords):
+        task = "analysis"
+        action = "chat"
+
+    elif any(word in lowered for word in creative_keywords):
+        task = "creative_writing"
+        action = "chat"
 
     else:
         task = "chat"
@@ -103,7 +148,6 @@ def classify_request(state: AgentState):
         "calculation_expression": expression,
         "status": "classified",
     }
-
 
 async def normal_chat_node(state: AgentState):
     try:
@@ -128,7 +172,7 @@ async def normal_chat_node(state: AgentState):
 
         response = await model_router.chat(
             messages=messages,
-            task="chat",
+            task=state.get("task", "chat"),
             model=state.get("model"),
         )
 
@@ -278,5 +322,6 @@ async def run_agent(
     }
 
     return await agent_graph.ainvoke(initial_state)
+
 
 

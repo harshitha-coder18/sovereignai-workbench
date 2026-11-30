@@ -14,6 +14,8 @@ class ModelRouter:
             "reasoning": "deepseek-r1:1.5b",
             "coding": "qwen2.5-coder:3b",
             "code_generation": "qwen2.5-coder:3b",
+            "analysis": "phi4-mini:latest",
+            "creative_writing": "llama3.2:3b",
         }
 
     def resolve_model(self, task="chat", requested_model=None):
