@@ -1,4 +1,4 @@
-﻿import re
+﻿git pull --rebase origin mainimport re
 
 
 class AnswerVerifier:
