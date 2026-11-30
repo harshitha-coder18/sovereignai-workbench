@@ -1,0 +1,39 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/
+backend/data/
+backend/uploads/
+backend/generated/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and local model weights
+import_log.txt
+*.gguf
+*.safetensors
+*.pth
+*.pt
+*.onnx
+*.bin
+
+# Development test files
+*_test.*
+
+# Backup copies
+*.bak
+*.backup
+*.history-backup
+*.pdf-backup
+
+# Typo duplicate
+requiremnts.txt
+
+*_backup.py

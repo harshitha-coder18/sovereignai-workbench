@@ -1,0 +1,12 @@
+﻿.audit-logs-page {
+  padding: 24px;
+  color: #e5e7eb;
+}
+
+.audit-logs-page section {
+  background: #111827;
+  border: 1px solid #263449;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}

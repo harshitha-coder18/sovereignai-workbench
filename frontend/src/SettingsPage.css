@@ -1,0 +1,85 @@
+﻿.settings-page {
+  padding: 24px;
+  color: #e5e7eb;
+}
+
+.settings-header,
+.settings-section-heading,
+.settings-row,
+.settings-model {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.settings-panel {
+  background: #111827;
+  border: 1px solid #263449;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 18px 0;
+}
+
+.settings-panel h3 {
+  margin-top: 0;
+}
+
+.settings-row {
+  padding: 10px 0;
+  border-bottom: 1px solid #263449;
+}
+
+.settings-model {
+  padding: 12px 0;
+  border-bottom: 1px solid #263449;
+}
+
+.settings-model p,
+.settings-tool p,
+.settings-muted {
+  color: #9ca3af;
+}
+
+.settings-connected {
+  color: #34d399;
+}
+
+.settings-disconnected,
+.settings-error {
+  color: #f87171;
+}
+
+.settings-default {
+  color: #34d399;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.settings-refresh {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 7px;
+  background: #0d9488;
+  color: white;
+  cursor: pointer;
+}
+
+.settings-page select {
+  padding: 10px;
+  margin: 10px;
+  background: #1f2937;
+  color: white;
+  border: 1px solid #475569;
+  border-radius: 7px;
+}
+
+.settings-path {
+  overflow-wrap: anywhere;
+}
+
+.settings-error {
+  padding: 12px;
+  background: #451a1a;
+  border-radius: 8px;
+}

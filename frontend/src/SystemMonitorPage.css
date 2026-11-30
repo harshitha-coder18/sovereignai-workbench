@@ -1,0 +1,117 @@
+.monitor-page {
+  padding: 28px;
+  color: #e8edf5;
+}
+
+.monitor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+
+.monitor-header h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+.monitor-header p,
+.monitor-card-detail,
+.monitor-refresh {
+  color: #929daf;
+  font-size: 13px;
+}
+
+.monitor-live {
+  color: #42d6a0;
+  background: rgba(66, 214, 160, 0.1);
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.monitor-card,
+.monitor-panel {
+  background: #151e2d;
+  border: 1px solid #273449;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.monitor-card-title {
+  color: #a6b2c4;
+  font-size: 13px;
+}
+
+.monitor-card-value {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 14px 0;
+  color: #f1f5fb;
+}
+
+.monitor-progress {
+  height: 7px;
+  background: #283448;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 13px;
+}
+
+.monitor-progress-fill {
+  height: 100%;
+  background: #25b9a6;
+  border-radius: 10px;
+}
+
+.monitor-panel h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.monitor-panel .system-row {
+  border-bottom: 1px solid #273449;
+}
+
+.monitor-panel .system-row strong {
+  color: #e8edf5;
+}
+
+.monitor-panel .system-row .monitor-success {
+  color: #42d6a0;
+}
+
+.monitor-refresh {
+  margin-top: 18px;
+}
+
+.monitor-error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ffaaaa;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+  .monitor-page {
+    padding: 16px;
+  }
+
+  .monitor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .monitor-header {
+    align-items: flex-start;
+  }
+}
