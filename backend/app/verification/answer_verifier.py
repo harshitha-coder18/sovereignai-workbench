@@ -1,4 +1,4 @@
-﻿git pull --rebase origin mainimport re
+﻿import re
 
 
 class AnswerVerifier:
@@ -95,3 +95,4 @@ class AnswerVerifier:
 
 
 answer_verifier = AnswerVerifier()
+
